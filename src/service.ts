@@ -32,7 +32,6 @@ interface communityResponse {
     };
 }
 
-
 function encryptData(t: string, key: string): string {
     const iv = key;
 
@@ -54,7 +53,6 @@ function encryptData(t: string, key: string): string {
 
     return result;
 }
-
 
 async function delay(ms: number): Promise<void> {
     return new Promise(function (resolve: () => void): void {
@@ -147,11 +145,14 @@ async function SignIn(token: string): Promise<void> {
     const requestBody = {};
 
     try {
-        const response = await fetch('https://gf2-bbs-api.exiliumgf.com/community/task/sign_in', {
+        const response = await fetch('https://gf2-bbs-api.exiliumgf.com/community/task/common_sign_in', {
             method: 'POST',
             headers: {
+                'Accept': 'application/json',
+                'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
                 'Content-Type': 'application/json',
-                'Authorization': token
+                'Authorization': token,
+                'Referer': 'https://gf2-bbs.exiliumgf.com/'
             },
             body: JSON.stringify(requestBody)
         });
